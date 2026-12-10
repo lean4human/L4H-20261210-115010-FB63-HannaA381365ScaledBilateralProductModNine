@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that the normalized integer formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$",
+      "id": "series-domain",
+      "lean_fragment": "def HannaA381365.IsGF (A : PowerSeries ℤ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a(0)=1$",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$",
+      "id": "literal-bilateral-summand",
+      "lean_fragment": "noncomputable def HannaA381365.laurentTerm (A : PowerSeries ℤ) (j : ℤ) :\n    LaurentSeries ℚ :=\n  let x := HannaA381365.embed X\n  let B := HannaA381365.embed A\n  x ^ j * B ^ j * (B ^ j + 2 * x) ^ ((2 : ℤ) * j - 1) *\n    (x ^ j + 2 * B) ^ ((2 : ℤ) * j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the bilateral sum coefficientwise. For all natural numbers $N,K$ with $K\\ge N$, require\n$$\\sum_{j=-K}^{K}[x^N]T_j(x)=\\begin{cases}1/3&N=0,\\\\0&N>0.\\end{cases}$$",
+      "id": "coefficientwise-equation",
+      "lean_fragment": "∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K,\n        (HannaA381365.laurentTerm A j).coeff (N : ℤ)) =\n      if N = 0 then (1 / 3 : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$\nexists",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, HannaA381365.IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exists, and that for every such series and every integer index $n>0$,\n$$a(n)\\equiv6\\pmod9.$$",
+      "id": "uniform-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℤ, HannaA381365.IsGF A →\n      ∀ n : ℕ, 0 < n → coeff n A % 9 = 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the literal coefficientwise equation, asks for a normalized integer solution, and states the all-positive-degree congruence for each such solution.",
+      "credit": "Paul D. Hanna proposed the congruence in OEIS A381365, whose AUTHOR line is dated 21 February 2025. The complete fixed Lean argument is from TrureTuring.",
+      "motivation": "OEIS A381365 singles out a residue that persists at every positive degree of a generating series defined by a bilateral product identity with negative powers.",
+      "statement": "Prove that the normalized integer formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$ with $a(0)=1$ satisfying the bilateral generating equation\n$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$\nexists, and that for every such series and every integer index $n>0$,\n$$a(n)\\equiv6\\pmod9.$$",
+      "title": "Hanna's OEIS A381365 conjecture on scaled bilateral product coefficients modulo nine"
+    },
+    "zh": {
+      "contribution": "冻结命题逐系数定义双边方程，同时要求归一化整数解的存在，并对每个这样的解给出所有正次系数的同余。",
+      "credit": "Paul D. Hanna 在 OEIS A381365 的 COMMENTS 中提出猜想，AUTHOR 栏标注 2025 年 2 月 21 日。完整 Lean 形式化归于 TrureTuring。",
+      "motivation": "OEIS A381365 的生成函数由含负指数的双边乘积隐式定义，Hanna 猜想它的所有正次系数具有同一个模九余数。",
+      "statement": "证明存在归一化的整数系数形式幂级数 $A(x)=\\sum_{n\\ge0}a(n)x^n$，满足 $a(0)=1$ 及双边生成函数方程\n$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$\n并证明对每个这样的级数和每个正整数 $n$，都有\n$$a(n)\\equiv6\\pmod9.$$",
+      "title": "Hanna 的 OEIS A381365 猜想：缩放双边乘积生成函数系数模九"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115010-FB63-HannaA381365ScaledBilateralProductModNine",
+  "review_scope": {
+    "boundary_cases": "The window includes both endpoints and the j=0 term. The N=0 equation has right side 1/3, K=0 is allowed there, and negative degrees vanish by the summand orders. The residue conclusion starts at n=1.",
+    "correspondence": {
+      "conclusion": "The proposition asserts both a normalized integer solution and, for every such solution, integer remainder 6 modulo 9 at each strictly positive coefficient index.",
+      "correspondence": "Write the source summation index as j to distinguish it from the coefficient index n. Splitting (xA)^j into x^j A^j is valid for these nonzero Laurent series. The order bounds make the symmetric windows equivalent to the bilateral identity.",
+      "definitions": "The target embeds integer formal power series in Laurent series over the rationals and defines each summand by the two literal factors with the integer exponent 2j−1.",
+      "hypotheses": "IsGF combines constant coefficient one with the rational coefficient identity at every natural degree N and every natural window radius K at least N.",
+      "reviewer": "site-review-G8AtyT5xjqekUxf6v2GhsOjAXHug11M8wfC0ARgj7BA",
+      "scope": "This is the A381365 specialization with exponent 2j−1. Hanna’s A381364 conjecture concerns exponent j−1 and has its own record. The general positive scaling theorem is credited to TrureTuring.",
+      "source_statement": "The frozen Original statement uses OEIS A381365 NAME, FORMULA (1), and COMMENTS. OFFSET and EXAMPLE identify the normalization and index zero. FORMULA (2) gives a reindexed form of the same bilateral equation."
+    },
+    "dependencies": "Target.lean imports Mathlib. The planned proof uses the fixed TrureTuring module at 1161e97e2525bf5f234321685d4420c8c52f30a4 for generating_equation, generating_unique and hanna_conjecture_a381365.",
+    "domains": "A is a formal power series over the integers. j is integral, x is the formal variable, the Laurent summand and extracted sums are rational, and n, N and K are naturals.",
+    "nonvacuity": "The existential conjunct supplies a normalized integer solution. The archived TrureTuring generating_equation at c=2 is the fixed witness for the literal window identity.",
+    "preparer": "site-publication-ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
+    "reviewer": "site-review-G8AtyT5xjqekUxf6v2GhsOjAXHug11M8wfC0ARgj7BA",
+    "source_sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76",
+    "target_digest": "c89773a22281bde055d6bf196f32a211826ad22b4eaed4f52f61e9cd78843b64"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A381365, COMMENTS (\"Conjecture: for n > 0, a(n) == 6 (mod 9).\"), NAME and FORMULA (1); OFFSET, EXAMPLE and AUTHOR.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the A381365 AUTHOR field on 21 February 2025. The COMMENTS field poses the congruence. TrureTuring's fixed Lean module proves existence and uniqueness of the normalized integer solution and the congruence for every positive index via generating_equation, generating_unique and hanna_conjecture_a381365.",
+    "revision": "ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
+    "sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76"
+  },
+  "source_digest": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76",
+  "sources": {
+    "README.md": {
+      "sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def HannaA381365.embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\n/-- The bilateral Laurent summand in OEIS A381365, FORMULA (1). -/\nnoncomputable def HannaA381365.laurentTerm (A : PowerSeries ℤ) (j : ℤ) :\n    LaurentSeries ℚ :=\n  let x := HannaA381365.embed X\n  let B := HannaA381365.embed A\n  x ^ j * B ^ j * (B ^ j + 2 * x) ^ ((2 : ℤ) * j - 1) *\n    (x ^ j + 2 * B) ^ ((2 : ℤ) * j - 1)\n\n/-- Normalization and the coefficientwise bilateral identity. -/\ndef HannaA381365.IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K,\n        (HannaA381365.laurentTerm A j).coeff (N : ℤ)) =\n      if N = 0 then (1 / 3 : ℚ) else 0\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA381365.IsGF A) ∧\n    ∀ A : PowerSeries ℤ, HannaA381365.IsGF A →\n      ∀ n : ℕ, 0 < n → coeff n A % 9 = 6\n",
+    "state": "preparing",
+    "target_digest": "c89773a22281bde055d6bf196f32a211826ad22b4eaed4f52f61e9cd78843b64"
+  },
+  "target_id": "proposition"
+}
