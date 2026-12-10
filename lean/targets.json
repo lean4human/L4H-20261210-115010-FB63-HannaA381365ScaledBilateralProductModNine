@@ -24,6 +24,30 @@
           "value": "该猜想刻画含负指数的双边隐式生成方程之解的所有正次系数模九的余数。等价地，逐系数有 $A(x)\\equiv 1+6x/(1-x)\\pmod9$。"
         }
       },
+      "review": {
+        "boundary_cases": "The window includes both endpoints and the j=0 term. The N=0 equation has right side 1/3, K=0 is allowed there, and negative degrees vanish by the summand orders. The residue conclusion starts at n=1.",
+        "correspondence": {
+          "conclusion": "The proposition asserts both a normalized integer solution and, for every such solution, integer remainder 6 modulo 9 at each strictly positive coefficient index.",
+          "correspondence": "Write the source summation index as j to distinguish it from the coefficient index n. Splitting (xA)^j into x^j A^j is valid for these nonzero Laurent series. The order bounds make the symmetric windows equivalent to the bilateral identity.",
+          "definitions": "The target embeds integer formal power series in Laurent series over the rationals and defines each summand by the two literal factors with the integer exponent 2j−1.",
+          "hypotheses": "IsGF combines constant coefficient one with the rational coefficient identity at every natural degree N and every natural window radius K at least N.",
+          "reviewer": "site-review-G8AtyT5xjqekUxf6v2GhsOjAXHug11M8wfC0ARgj7BA",
+          "scope": "This is the A381365 specialization with exponent 2j−1. Hanna’s A381364 conjecture concerns exponent j−1 and has its own record. The general positive scaling theorem is credited to TrureTuring.",
+          "source_statement": "The frozen Original statement uses OEIS A381365 NAME, FORMULA (1), and COMMENTS. OFFSET and EXAMPLE identify the normalization and index zero. FORMULA (2) gives a reindexed form of the same bilateral equation."
+        },
+        "dependencies": "Target.lean imports Mathlib. The planned proof uses the fixed TrureTuring module at 1161e97e2525bf5f234321685d4420c8c52f30a4 for generating_equation, generating_unique and hanna_conjecture_a381365.",
+        "domains": "A is a formal power series over the integers. j is integral, x is the formal variable, the Laurent summand and extracted sums are rational, and n, N and K are naturals.",
+        "evidence": {
+          "audit_sha256": "950f4cc8ed101586ff8d7543525d54aa40ebf55caed6fcb21de7ee82eb8df03d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab6107ca8347b780cfd249cce4b4dfc6c12b9c19d5407d790d3cc12acabdfb82"
+        },
+        "nonvacuity": "The existential conjunct supplies a normalized integer solution. The archived TrureTuring generating_equation at c=2 is the fixed witness for the literal window identity.",
+        "preparer": "site-publication-ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
+        "reviewer": "site-review-G8AtyT5xjqekUxf6v2GhsOjAXHug11M8wfC0ARgj7BA",
+        "source_sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76",
+        "target_digest": "c89773a22281bde055d6bf196f32a211826ad22b4eaed4f52f61e9cd78843b64"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
         "sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c89773a22281bde055d6bf196f32a211826ad22b4eaed4f52f61e9cd78843b64"
     }
   }
