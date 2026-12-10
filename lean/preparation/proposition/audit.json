@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series is indexed from zero, in agreement with OFFSET 0 and the nonnegative powers in FORMULA (1).",
+      "clause": "series-domain",
+      "conclusion": "The ambient ring retains integral coefficients throughout the target, so the final coefficient remainder has its intended integer meaning.",
+      "definitions": "PowerSeries ℤ represents a formal series with natural-degree integer coefficients. In the displayed expansion, a(n) is coeff n A.",
+      "dependencies": "The power series type, constant coefficient and coefficient extraction are supplied by Mathlib.",
+      "hypotheses": "A series in this ambient ring must also satisfy IsGF to qualify as a solution of the defining equation.",
+      "nonvacuity": "The target separately requires an integer series satisfying IsGF. The published finite prefix illustrates the indexing.",
+      "quantifiers": "The target quantifies over integer-coefficient formal series for both the existential witness and the universal residue statement.",
+      "scope_and_credit": "The displayed expansion is Hanna’s A381365 generating series, and the rational Laurent ring is the ambient ring for evaluating its terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is fixed to one and lies outside the strictly positive residue conclusion.",
+      "clause": "normalization",
+      "conclusion": "This condition fixes the prescribed zeroth coefficient and implies the series is a unit over the rational power series ring.",
+      "definitions": "The equation a(0)=1 is expressed using the constant coefficient map on integer formal power series.",
+      "dependencies": "The normalization uses Mathlib constantCoeff and agrees with the fixed upstream normalization.",
+      "hypotheses": "Constant coefficient one is the first conjunct of IsGF, alongside the full coefficientwise identity.",
+      "nonvacuity": "The fixed generating_equation declaration gives constant coefficient one for generatingSeries 2.",
+      "quantifiers": "The same normalization applies to each candidate series and to the series supplied by the existential conjunct.",
+      "scope_and_credit": "Hanna’s EXAMPLE begins with 1 and OFFSET starts at zero. The explicit normalization is part of the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the term is the inverse of (1+2x)(1+2A). At j=−k with k>0 the factorization gives order at least 2k².",
+      "clause": "literal-bilateral-summand",
+      "conclusion": "The Lean product has the same four factors and scaling as OEIS NAME and FORMULA (1), with (xA)^j split multiplicatively.",
+      "definitions": "The embedding casts coefficients to ℚ and preserves the formal variable. Each bracket is raised to the integer power 2j−1.",
+      "dependencies": "The target embedding and the literal summand match the fixed upstream embed and laurentTerm at c=2 in lines 341–365.",
+      "hypotheses": "For normalized A, x and its image B of A are nonzero. When the bracket powers are negative, the factors are nonzero Laurent series.",
+      "nonvacuity": "The factors at negative indices are a monomial times a unit after extracting their leading powers, so their inverses have mathematical meaning.",
+      "quantifiers": "The literal Laurent term is defined for each normalized candidate A and every integral summation index j.",
+      "scope_and_credit": "The factor 2 in the exponent is the A381365 specialization, while the independently listed A381364 uses exponent j−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N=K=0 the window consists of the zero-index term alone. All the summands have nonnegative order, so negative degrees vanish.",
+      "clause": "coefficientwise-equation",
+      "conclusion": "The finite rational sum gives the coefficient of the bilateral series, equal to 1/3 at degree zero and zero at larger degrees.",
+      "definitions": "Finset.Icc (−K) K is the inclusive integer window, and coeff (N : ℤ) extracts the degree N rational coefficient from each term.",
+      "dependencies": "The finite-window interpretation agrees with the fixed Laurent window and generating_equation statements and requires no analytic convergence.",
+      "hypotheses": "The order is at least j on the positive side and at least 2k² at j=−k. Every omitted term with |j|>K has order greater than N.",
+      "nonvacuity": "The order bounds ensure each coefficient is defined by finitely many terms. The fixed generating_equation supplies a witness to all the equalities.",
+      "quantifiers": "IsGF requires the degree N equation for every pair of naturals N and K with N at most K.",
+      "scope_and_credit": "This is a formal interpretation of Hanna’s FORMULA (1). It retains every bilateral contribution that can affect the specified coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential conjunct requires the zero-index normalization and the constant-term equation along with every positive-degree equation.",
+      "clause": "existence",
+      "conclusion": "The target requires at least one normalized integer solution, giving explicit mathematical content to the generating series described by the entry.",
+      "definitions": "IsGF abbreviates the normalization and every rational finite-window coefficient identity for the literal term.",
+      "dependencies": "The fixed generating_equation matches the frozen predicate by the identical embedding and literal summand specialized at c=2.",
+      "hypotheses": "The witness must satisfy both conjuncts of IsGF for the very same series, at every applicable N and K.",
+      "nonvacuity": "TrureTuring generating_equation at c=2 gives both pieces of IsGF for generatingSeries 2, supplying the required witness.",
+      "quantifiers": "The left conjunct quantifies existentially over one integer formal power series satisfying IsGF.",
+      "scope_and_credit": "The frozen statement makes existence explicit as a formalization obligation. Hanna’s COMMENTS specifically conjectures the congruence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered degree is one. The normalized constant coefficient remains one, since zero is outside the residue quantifier.",
+      "clause": "uniform-congruence",
+      "conclusion": "The assertion is the positive congruence in Hanna’s COMMENTS, stated as remainder 6 with modulus 9.",
+      "definitions": "The Lean coeff n A is a(n) in the expansion and its integer remainder modulo the positive modulus nine is 6.",
+      "dependencies": "The proof uses generating_unique at c=2 and hanna_conjecture_a381365 for all positive n, with generatingSeries and coeff_mk identifying a 2 n.",
+      "hypotheses": "The antecedent is IsGF for the same A whose coefficients occur in the conclusion. There is no restriction to finitely many indices.",
+      "nonvacuity": "Existence of an IsGF witness prevents a vacuous implication, and uniqueness identifies any admissible series with the fixed construction.",
+      "quantifiers": "Every normalized integer solution A is covered, and each of its natural coefficient indices n with 0<n must satisfy the residue equation.",
+      "scope_and_credit": "Hanna receives credit for the original OEIS congruence and TrureTuring for the proof. Other scaling parameters are outside this registered target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab6107ca8347b780cfd249cce4b4dfc6c12b9c19d5407d790d3cc12acabdfb82",
+  "repository": "lean4human/L4H-20261210-115010-FB63-HannaA381365ScaledBilateralProductModNine",
+  "reviewer_operation": "site-review-G8AtyT5xjqekUxf6v2GhsOjAXHug11M8wfC0ARgj7BA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the integer formal series, normalization, literal Laurent summand and bilateral coefficient equation from the OEIS NAME, FORMULA (1), OFFSET and EXAMPLE, plus the whole positive-index conjecture in COMMENTS. The target requires a witness and covers every normalized solution. FORMULA (2) is the same identity after factoring and reindexing, and A381364 is a separately numbered conjecture with a different exponent.",
+  "source_digest": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76",
+  "target_id": "proposition"
+}
