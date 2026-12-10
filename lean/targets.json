@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115010-FB63-HannaA381365ScaledBilateralProductModNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the normalized integer formal power series $A(x)=\\sum_{n\\ge0}a(n)x^n$ with $a(0)=1$ satisfying the bilateral generating equation\n$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$\nexists, and that for every such series and every integer index $n>0$,\n$$a(n)\\equiv6\\pmod9.$$",
+          "title": "Hanna's OEIS A381365 conjecture on scaled bilateral product coefficients modulo nine",
+          "value": "The conjecture determines all positive-degree coefficients modulo nine despite a bilateral implicit generating equation with negative exponents. Equivalently, $A(x)\\equiv 1+6x/(1-x)\\pmod9$ coefficientwise."
+        },
+        "zh": {
+          "statement": "证明存在归一化的整数系数形式幂级数 $A(x)=\\sum_{n\\ge0}a(n)x^n$，满足 $a(0)=1$ 及双边生成函数方程\n$$\\frac13=\\sum_{j\\in\\mathbb Z}x^j A(x)^j\\bigl(A(x)^j+2x\\bigr)^{2j-1}\\bigl(x^j+2A(x)\\bigr)^{2j-1}.$$\n并证明对每个这样的级数和每个正整数 $n$，都有\n$$a(n)\\equiv6\\pmod9.$$",
+          "title": "Hanna 的 OEIS A381365 猜想：缩放双边乘积生成函数系数模九",
+          "value": "该猜想刻画含负指数的双边隐式生成方程之解的所有正次系数模九的余数。等价地，逐系数有 $A(x)\\equiv 1+6x/(1-x)\\pmod9$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A381365, COMMENTS (\"Conjecture: for n > 0, a(n) == 6 (mod 9).\"), NAME and FORMULA (1); OFFSET, EXAMPLE and AUTHOR.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in the A381365 AUTHOR field on 21 February 2025. The COMMENTS field poses the congruence. TrureTuring's fixed Lean module proves existence and uniqueness of the normalized integer solution and the congruence for every positive index via generating_equation, generating_unique and hanna_conjecture_a381365.",
+        "revision": "ad9030960e3bb4d8b42b26fb942a266e6405ed3f",
+        "sha256": "45134818f27adf2ded21de53efb81937c27abb54a99bd9fe1358f2cd1ba37a76"
+      },
+      "state": "preparing",
+      "target_digest": "c89773a22281bde055d6bf196f32a211826ad22b4eaed4f52f61e9cd78843b64"
+    }
+  }
 }
